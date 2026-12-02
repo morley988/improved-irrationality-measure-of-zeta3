@@ -1,0 +1,17 @@
+Title
+Four-window Pearson determinants and the irrationality measure of $\zeta(3)$
+
+Authors
+Morley Davidson, Aravind Raja
+
+Abstract
+We prove that the irrationality exponent of Ap\'ery's constant is less than 4.62. We use a cubic Pearson determinant with four factorial windows of independent lengths. Their product fixes the determinant, but its factors can be distributed differently between the rows and the columns at each prime. At the real place we deform an ellipse enclosing the poles of the moment functional. A signed measure on this contour bounds all coefficients of the perturbed determinant through a single logarithmic-energy inequality.
+
+Comments
+15 pages, 1 figure. Includes a numerical supplement with certificate data and verification code.
+
+Primary category
+math.NT (Number Theory)
+
+MSC-class
+11J82 (Primary) 11M06 (Secondary)

@@ -1,0 +1,1216 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable}
+\usepackage[letterpaper,top=.90in,bottom=.90in,left=1.03in,right=1.03in]{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\hypersetup{pdftitle={Four-window Pearson determinants and the irrationality measure of zeta(3)},pdfauthor={Morley Davidson and Aravind Raja},pdfsubject={Diophantine approximation of Apery's constant}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\one}{\mathbf1}
+\newcommand{\capval}{4.612066287644}
+\newcommand{\giturl}{https://github.com/morley988/improved-irrationality-measure-of-zeta3}
+\newcommand{\repocite}{\href{\giturl}{the first author's \(\zeta(3)\) repository}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{13pt plus 3pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlist{nosep}
+\allowdisplaybreaks[1]
+\title{\bfseries Four-window Pearson determinants\\
+and the irrationality measure of \(\boldsymbol{\zeta(3)}\)}
+\author{Morley Davidson \qquad Aravind Raja}
+% Author addresses and affiliations may be inserted here.
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the irrationality exponent of Ap\'ery's constant is less
+than \(4.62\). We use a cubic Pearson determinant with four factorial
+windows of independent lengths. Their product fixes the determinant,
+but its factors can be distributed differently between the rows and
+the columns at each prime. At the real place we deform an ellipse
+enclosing the poles of the moment functional. A signed measure on this
+contour bounds all coefficients of the perturbed determinant through
+a single logarithmic-energy inequality.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Let \(\mu(\xi)\) denote the supremum of the real numbers \(u\) for which
+\(\lvert\xi-p/q\rvert<q^{-u}\) holds for infinitely many reduced
+fractions \(p/q\), \(q>0\). Ap\'ery's proof that
+\(\zeta(3)=\sum_{n\ge1}n^{-3}\) is irrational also gave an upper bound
+for this exponent.\footnote{The first author's debt to Ap\'ery's work
+goes back to his graduate years at the University of Michigan, where
+his first talk in the number theory seminar was on Ap\'ery's proof of
+the irrationality of \(\zeta(3)\).} The rational approximations arise
+from a recurrence in Ap\'ery's proof, from a triple integral in
+Beukers's proof, and from remainder Pad\'e approximants in Pr\'evost's
+approach \cite{apery,beukers,prevost}. Here we use the rational moment
+functional underlying the last approach.
+
+\begin{theorem}\label{th:main}
+The irrationality exponent of \(\zeta(3)\) satisfies
+\[
+ \mu(\zeta(3))<\capval .
+\]
+\end{theorem}
+
+We deduce the theorem from the inequality
+\[
+ \mu(\zeta(3))\le\frac{\gamma A}{D_J-\Lambda-E_\tau},
+ \qquad D_J-\Lambda-E_\tau>0 .
+\]
+At stage \(N\) the determinant is a polynomial of degree at most
+\(\gamma N\), and \(A\) determines the radius \(e^{-AN}\) of the disk
+about \(\zeta(3)\) on which we estimate it. The real comparison
+interval \(J\) gives a decay rate \(D_J\), and passing to a primitive
+integer polynomial costs \(\Lambda\) in that rate. A signed measure
+\(\tau\) on the contour can lower the required \(A\) at the expense
+of its Green energy \(E_\tau\). Both quantities enter our choice of
+the contour and its measure.
+
+The first author used two unequal factorial windows to produce an
+integer polynomial of controlled degree from a cubic Pearson
+determinant \cite{davidson}. The second author placed its pole interval
+inside an ellipse in the left half-plane and used prescribed zeros of
+test polynomials to estimate the determinant near \(\zeta(3)\)
+\cite{raja}. The pole interval is separated from the positive real
+axis, where the same functional at \(\zeta(3)\) has a positive measure.
+Figure~\ref{fig:contours} shows the position of each contour relative
+to the poles and the real interval.
+
+In the quintic case, independently chosen windows helped the first
+author bring the bound for \(\mu(\zeta(5))\) below \(43.62\)
+\cite{davidson5}. That work combined Fauzan's factorial determinants
+with Litsey's reflection argument \cite{fauzan,litsey}.
+At a prime \(p\), the reflection interchanges two residue classes.
+The division of the four windows between the row and column factors
+can be chosen to exploit a rank deficiency in that pairing. At the
+real place, retaining the interactions among the contour points
+gives one estimate for all the exterior powers
+(Section~\ref{sec:energy}). Table~\ref{tab:history} places the
+result among earlier bounds for \(\mu(\zeta(3))\).
+
+\begin{table}[htbp]\centering\small
+\caption{Selected upper bounds for \(\mu(\zeta(3))\). An ellipsis
+indicates the leading digits of the cited exponent.}\label{tab:history}
+\begin{tabular}{@{}llr@{}}\toprule
+Year & Source & Bound\\ \midrule
+1979 & Ap\'ery \cite{apery} & \(13.41782\ldots\)\\
+1987 & Dvornicich and Viola \cite{dv} & \(12.74359\ldots\)\\
+1990 & Hata \cite{hata90} & \(8.8302837\ldots\)\\
+2000 & Hata \cite{hata00} & \(7.377956\ldots\)\\
+2001 & Rhin and Viola \cite{rv} & \(5.513891\)\\
+2026 & Niedbala Giraudin \cite{giraudin} & \(5.5138800\)\\
+2026 & Romero \cite{romero} & \(5.513747\)\\
+2026 & Leibtag et al. \cite{leibtag} & \(5.4197\)\\
+2026 & Davidson \cite{davidson} & \(4.9738393197\ldots\)\\
+2026 & Raja \cite{raja} & \(4.813771119817\)\\
+2026 & Davidson and Raja (Theorem~\ref{th:main}) & \(\capval\)\\ \bottomrule
+\end{tabular}
+\end{table}
+
+The second author verified his two-window bound
+\(\mu(\zeta(3))\le 4.813771119817\) in Lean \cite{raja}.
+For a slightly weaker version of our joint bound, he used Lean~4.36.0
+to check the algebraic and combinatorial lemmas, the geometric
+conditions, and the exact rational transfer inequality. External
+programs certified the numerical inputs. Lean verification of
+Theorem~\ref{th:main} is underway and will be
+made available in \repocite{} \cite{davidson}. The numerical
+supplement reproduces the finite inequalities used here
+(Section~\ref{sec:cert}).
+
+\subsection*{Acknowledgements}
+The first author is grateful to Hugh Montgomery, whose course in
+transcendence theory at Michigan sparked his lasting interest in the
+arithmetic of zeta values.
+
+\subsection*{Acknowledgement of AI assistance}
+In our respective parts of this research, we used the latest models
+then available through OpenAI's ChatGPT, Google's Gemini, and
+Anthropic's Claude to explore determinant families, develop arguments, run computational
+experiments, prepare numerical certificates, assist with Lean
+formalization, and research the literature. We also used ChatGPT and
+Codex in preparing the manuscript. We take full responsibility for
+the mathematical correctness, computations, originality, references,
+and final contents of the manuscript.
+
+\section{The cubic determinant}\label{sec:pencil}
+Put \(\xi=\zeta(3)\), \(H_n^{(3)}=\sum_{j=1}^n j^{-3}\), and
+\(H_0^{(3)}=0\). With \(B_n\) denoting the Bernoulli numbers,
+\(B_1=-1/2\), the cubic functional is determined by
+\begin{align}
+ \J_X(t^k)&=\frac{(-1)^k(2k+3)}2 B_{2k+2}\quad(k\ge0),\nonumber\\
+ \J_X\bigl((t+i^2)^{-1}\bigr)
+    &=i^2(X-H_{i-1}^{(3)})-\frac1{2i}-\frac12
+       \quad(i\ge1).\label{eq:functional}
+\end{align}
+Polynomial division and partial fractions suffice for every entry.
+We use the cubic moment and Stieltjes identities of
+\cite[\S\S3 and 7.1]{davidson}.
+They identify \(\J_\xi\) with integration in \(t=x^2\) against
+\[
+ 4\pi^2x^3\sum_{a\ge1}a^2e^{-2\pi ax}\dd x,\qquad x>0.
+\]
+Write \(D_n(t)=\prod_{j=1}^n(t+j^2)\) and \(D_0=1\).
+For the rest of the paper fix
+\begin{equation}
+ (s_1,s_2,s_3,s_4,\delta)=
+ \tfrac1{12800}(322,1242,1587,6186,12132),\qquad
+ \gamma=1-s_4=\tfrac{3307}{6400}.\label{eq:parameters}
+\end{equation}
+Take \(N\) through positive multiples of \(12800\) and set
+\(m_i=s_iN\), \(h=\delta N\). Define
+\begin{align}
+ R_N(t)&=\frac{\prod_{i=1}^4 D_{m_i}(t)}{D_N(t)},&
+ H_N(X)&=\big[\J_X(t^{a+b}R_N(t))\big]_{0\le a,b<h},\nonumber\\
+ S_N&=\frac{(N!)^{2h}4^{h-1}}{
+       \prod_{i=1}^4(m_i!)^{2h}\prod_{j=1}^{h-1}((2j)!)^2},&
+ F_N(X)&=S_N\det H_N(X).\label{eq:pencil}
+\end{align}
+In \(R_N\) the longest window cancels the poles with \(j\le m_4\).
+The slope \(M_N=\partial_X H_N\) is a sum of rank-one evaluation
+forms at the remaining \(N-m_4\) nodes. Hence
+\(\deg F_N\le\gamma N\). The matrix \(H_N(\xi)\) is positive definite,
+so \(F_N(\xi)>0\).
+
+\begin{lemma}\label{lem:simple}
+All finite zeros of \(F_N\) are simple.
+\end{lemma}
+\begin{proof}
+Put \(z=t/N^2\), choose \(d\) strictly between \(s_4^2\) and
+\((s_4+1/N)^2\), and change to the basis in powers of \(u=-z-d\).
+Write \(G=H_N(\xi)\) and \(M=M_N\) in this basis. At a pole
+\(-i^2\), the slope in \eqref{eq:functional} is \(i^2\).
+The slope moment of \(u^j\) is therefore, up to a common scalar,
+the coefficient of \(u^{-1}\) at infinity in \(u^jzR_N(N^2z)\).
+It equals a fixed nonzero multiple of \(h_{j+2+\sum_i m_i-N}\), where
+\[
+ \sum_{j\ge0}h_jv^j=
+ \frac{\prod_{B}(1+Bv)}
+      {\prod_{k>m_4}^{N}(1-A_kv)},\qquad A_k=(k/N)^2-d>0 ,
+\]
+and \(h_j=0\) for \(j<0\). The numerator contains \(B=d\) and one
+\(B=d-(k/N)^2>0\) for each uncancelled numerator zero, counted
+with multiplicity. The coefficient sequence of \(1+Bv\) has a
+totally nonnegative upper bidiagonal Toeplitz matrix. That of
+\((1-Av)^{-1}\) has, up to positive diagonal scalings, the upper
+triangular matrix of ones. Cauchy--Binet gives total nonnegativity
+for their product. Reversing the rows of any minor of the Hankel
+matrix \(M\) turns it into a Toeplitz minor. Thus its weak sign
+depends only on the order of the minor.
+
+Put \(D=\operatorname{diag}((-1)^a)_{0\le a<h}\). Every minor of
+\(DGD\) is strictly positive, by the integral determinant identity
+applied to the two generalized Vandermonde determinants in \(z+d>0\).
+Jacobi's complementary-minor identity implies that every minor of
+\(G^{-1}\) is strictly positive. Consequently, up to a common sign,
+each nonzero column of the \(k\)th compound of \(G^{-1}M\) is strictly
+positive. For \(k\le\operatorname{rank}M\), permuting these columns
+and the corresponding rows to the front leaves a strictly positive
+principal block and a zero diagonal block. Perron--Frobenius gives a
+simple eigenvalue of strictly greatest modulus. The compound eigenvalues
+are the products of \(k\) eigenvalues of \(G^{-1}M\). Taking successive
+\(k\) shows that its nonzero eigenvalues have distinct moduli. They
+are real since \(G^{-1}M\) is similar to \(G^{-1/2}MG^{-1/2}\).
+The finite roots are \(\xi-1/\lambda\) for these nonzero eigenvalues.
+\end{proof}
+
+\begin{lemma}[Transfer]\label{lem:transfer}
+Suppose \(P_N=a_NF_N\in\Z[X]\) for positive rational \(a_N\).
+If, for some \(g,A>0\),
+\[
+ \sup_{|v|\le e^{-AN}}|P_N(\xi+v)|\le e^{-(g+o(1))N^2},
+\]
+then \(\mu(\xi)\le\gamma A/g\).
+\end{lemma}
+\begin{proof}
+Given \(u>\gamma A/g\), choose \(\gamma/g<t<u/A\), and take the first
+stage \(N\ge t\log q\). The stage spacing is bounded, so
+\(N=t\log q+O(1)\). If \(|p/q-\xi|<q^{-u}\), then \(p/q\) is in the
+concentric disk of half the radius for large \(q\). By
+Lemma~\ref{lem:simple}, one of \(P_N(p/q),P'_N(p/q)\) is nonzero.
+Multiplying by \(q^{\deg P_N}\) in the first case and by
+\(q^{\deg P_N-1}\) in the second gives a nonzero integer.
+The corresponding absolute value is at least \(q^{-\gamma N}\).
+Cauchy's inequality bounds either value by
+\(2e^{AN}e^{-(g+o(1))N^2}\). This contradicts \(g>\gamma/t\) as
+\(q\to\infty\).
+\end{proof}
+
+\section{From the ellipse to the four-window contour}\label{sec:contour}
+The variable \(z=t/N^2\) places all the slope poles in
+\([-1,-s_4^2]\). If \(f\) occurs in an entry of \(H_N\), the
+coefficient of \(X\) in \(\J_X(f)\) is the sum of the residues of
+\(-tf(t)\) at its finite poles. It can therefore be written as an
+integral over any positively oriented simple contour around these
+poles. For two windows the second author used the ellipse
+\cite[Eq.~(5.2)]{raja}
+\begin{equation}
+ z=-\frac{2301}{4000}+\frac{1701}{4000}\cos\theta
+                     +i\frac4{25}\sin\theta,\qquad
+ (s_1,s_2)=(1/10,2/5).                             \label{eq:oldellipse}
+\end{equation}
+Its real intercepts are \(-2001/2000\) and \(-3/20\). The latter
+lies strictly between the rightmost possible pole, \(-4/25\), and
+the numerator zero interval \([-1/100,0]\). The entire ellipse
+lies to the left of the physical integration axis.
+
+For \eqref{eq:parameters} we use
+\begin{align}
+ w(\theta)&=\cos\theta+i\sum_{j=1}^8 h_j\sin(j\theta),\nonumber\\
+ z(\theta)&=-\frac{\ell+r}{2}
+       +\frac{\ell-r}{2}\frac{w(\theta)+\kappa}{1+\kappa w(\theta)},
+      \qquad -\pi\le\theta\le\pi .                         \label{eq:curve}
+\end{align}
+Here \(\ell=1.000000399205\), \(r=0.220623100804\),
+and \(\kappa=-0.947512249747\). The eight integers \(10^{12}h_j\), in order, are
+\[
+\begin{array}{rrrr}
+141746558437,& 96318628983,&-2167046049,&-31245391971,\\
+-8215959535,&2742477471,&392596565,&-275472778 .
+\end{array}
+\]
+With \(U_j(\cos\theta)=\sin((j+1)\theta)/\sin\theta\), the polynomial
+\(\sum_{j=1}^8 h_jU_{j-1}(x)\) lies strictly between zero and one for
+\(-1\le x\le1\). This follows by rational subdivision in the Bernstein
+basis, as checked in the supplement. Thus \(w\) is a simple closed
+curve in the closed unit disk with real intercepts \(\pm1\). The real
+M\"obius map in \eqref{eq:curve} preserves the disk and fixes \(\pm1\).
+The resulting contour \(\Gamma\) crosses the real axis at
+\(-\ell<-1\) and \(-r>-s_4^2\). It encloses every active pole, and
+\(\operatorname{Re}z\le-r<0\) throughout.
+
+\begin{figure}[htbp]
+\centering
+\definecolor{polecolor}{RGB}{137,24,54}
+\definecolor{supportcolor}{RGB}{30,70,132}
+\definecolor{zerocolor}{RGB}{179,92,16}
+\definecolor{shortcolor}{RGB}{26,104,61}
+\begin{tikzpicture}[x=4.9cm,y=4.9cm,font=\footnotesize,
+     axis/.style={->,gray!65,thin},poleband/.style={polecolor,line width=1.35pt},
+     slit/.style={supportcolor,line width=1.35pt}]
+ \node[anchor=west,font=\small\bfseries] at (-1.19,.315)
+     {(a) The two-window ellipse};
+ \draw[axis] (-1.17,0)--(1.06,0) node[black,right] {\(\operatorname{Re}z\)};
+ \draw[axis] (0,-.20)--(0,.248) node[black,above] {\(\operatorname{Im}z\)};
+ \filldraw[fill=polecolor!6,draw=polecolor,line width=.83pt]
+     (-.57525,0) ellipse[x radius=.42525,y radius=.16];
+ \draw[poleband] (-1,0)--(-.16,0);
+ \draw[shortcolor,line width=1.4pt] (-.01,0)--(0,0);
+ \draw[slit] (0,0)--(.92,0);
+ \foreach \x/\y in {-.955/0,-.900/.068,-.800/.105,-.680/.122,
+                         -.550/.125,-.420/.115,-.300/.088}{
+    \fill[zerocolor] (\x,\y) circle[radius=1.35pt];
+    \fill[zerocolor] (\x,-\y) circle[radius=1.35pt];}
+ \foreach \x in {-1,-.16,.92}{\draw[thin] (\x,-.012)--(\x,.012);}
+ \node[below left,inner sep=2pt] at (-1,-.02) {\(-1\)};
+ \node[above right,inner sep=1.5pt] at (-.16,.018) {\(-s_2^2\)};
+ \node[above,inner sep=2pt] at (.92,.012) {\(b_\mu^2\)};
+ \node[polecolor,fill=white,inner sep=1pt] at (-.575,-.052) {poles};
+ \node[polecolor] at (-.58,.210) {\(\gamma_{\rm out}\subset\{\operatorname{Re}z<0\}\)};
+ \node[supportcolor] at (.52,-.073) {physical equilibrium interval};
+ \node[zerocolor] at (-.62,-.220) {prescribed zeros \(\zeta_j,\overline{\zeta_j}\)};
+\end{tikzpicture}
+\par\smallskip
+\begin{tikzpicture}[x=4.9cm,y=4.9cm,font=\footnotesize,
+     axis/.style={->,gray!65,thin}]
+ \node[anchor=west,font=\small\bfseries] at (-1.19,.408)
+     {(b) The four-window contour};
+ \draw[axis] (-1.17,0)--(1.06,0) node[black,right] {\(\operatorname{Re}z\)};
+ \draw[axis] (0,-.265)--(0,.306) node[black,above] {\(\operatorname{Im}z\)};
+ % Coordinates sampled from the rational parameters of the four-window contour.
+ \filldraw[fill=polecolor!6,draw=polecolor,line width=.83pt]
+     plot coordinates {
+     (-1.0000004,-0.0000000) (-0.9999984,-0.0000031) (-0.9999923,-0.0000062) (-0.9999822,-0.0000093)
+     (-0.9999680,-0.0000124) (-0.9999497,-0.0000156) (-0.9999274,-0.0000188) (-0.9999009,-0.0000220)
+     (-0.9998703,-0.0000252) (-0.9998356,-0.0000285) (-0.9997967,-0.0000319) (-0.9997536,-0.0000353)
+     (-0.9997063,-0.0000387) (-0.9996547,-0.0000422) (-0.9995988,-0.0000457) (-0.9995386,-0.0000493)
+     (-0.9994740,-0.0000530) (-0.9994049,-0.0000567) (-0.9993313,-0.0000604) (-0.9992532,-0.0000642)
+     (-0.9991704,-0.0000680) (-0.9990830,-0.0000718) (-0.9989908,-0.0000757) (-0.9988938,-0.0000795)
+     (-0.9987919,-0.0000834) (-0.9986850,-0.0000873) (-0.9985731,-0.0000912) (-0.9984560,-0.0000951)
+     (-0.9983336,-0.0000991) (-0.9982059,-0.0001030) (-0.9980728,-0.0001069) (-0.9979341,-0.0001108)
+     (-0.9977897,-0.0001148) (-0.9976395,-0.0001188) (-0.9974833,-0.0001229) (-0.9973211,-0.0001272)
+     (-0.9971527,-0.0001316) (-0.9969780,-0.0001362) (-0.9967967,-0.0001411) (-0.9966088,-0.0001464)
+     (-0.9964140,-0.0001522) (-0.9962122,-0.0001585) (-0.9960032,-0.0001656) (-0.9957869,-0.0001736)
+     (-0.9955630,-0.0001827) (-0.9953312,-0.0001930) (-0.9950915,-0.0002049) (-0.9948435,-0.0002185)
+     (-0.9945870,-0.0002341) (-0.9943219,-0.0002521) (-0.9940477,-0.0002728) (-0.9937644,-0.0002965)
+     (-0.9934715,-0.0003238) (-0.9931688,-0.0003550) (-0.9928561,-0.0003906) (-0.9925330,-0.0004311)
+     (-0.9921992,-0.0004772) (-0.9918545,-0.0005294) (-0.9914984,-0.0005883) (-0.9911307,-0.0006546)
+     (-0.9907511,-0.0007291) (-0.9903593,-0.0008124) (-0.9899548,-0.0009055) (-0.9895375,-0.0010090)
+     (-0.9891070,-0.0011239) (-0.9886629,-0.0012511) (-0.9882051,-0.0013914) (-0.9877332,-0.0015460)
+     (-0.9872470,-0.0017156) (-0.9867462,-0.0019013) (-0.9862306,-0.0021042) (-0.9857000,-0.0023253)
+     (-0.9851542,-0.0025655) (-0.9845931,-0.0028261) (-0.9840164,-0.0031079) (-0.9834242,-0.0034120)
+     (-0.9828163,-0.0037395) (-0.9821926,-0.0040914) (-0.9815531,-0.0044685) (-0.9808977,-0.0048720)
+     (-0.9802263,-0.0053026) (-0.9795390,-0.0057613) (-0.9788356,-0.0062488) (-0.9781160,-0.0067660)
+     (-0.9773801,-0.0073135) (-0.9766277,-0.0078921) (-0.9758585,-0.0085022) (-0.9750723,-0.0091446)
+     (-0.9742685,-0.0098197) (-0.9734467,-0.0105280) (-0.9726061,-0.0112700) (-0.9717459,-0.0120461)
+     (-0.9708651,-0.0128566) (-0.9699626,-0.0137021) (-0.9690370,-0.0145830) (-0.9680866,-0.0154997)
+     (-0.9671096,-0.0164529) (-0.9661041,-0.0174430) (-0.9650675,-0.0184708) (-0.9639974,-0.0195371)
+     (-0.9628908,-0.0206429) (-0.9617444,-0.0217893) (-0.9605549,-0.0229775) (-0.9593182,-0.0242092)
+     (-0.9580302,-0.0254859) (-0.9566864,-0.0268097) (-0.9552816,-0.0281828) (-0.9538107,-0.0296078)
+     (-0.9522677,-0.0310874) (-0.9506463,-0.0326250) (-0.9489399,-0.0342241) (-0.9471411,-0.0358887)
+     (-0.9452420,-0.0376231) (-0.9432342,-0.0394322) (-0.9411085,-0.0413214) (-0.9388551,-0.0432964)
+     (-0.9364631,-0.0453637) (-0.9339211,-0.0475304) (-0.9312164,-0.0498039) (-0.9283354,-0.0521927)
+     (-0.9252634,-0.0547059) (-0.9219840,-0.0573532) (-0.9184797,-0.0601453) (-0.9147313,-0.0630939)
+     (-0.9107176,-0.0662113) (-0.9064155,-0.0695112) (-0.9017996,-0.0730079) (-0.8968419,-0.0767172)
+     (-0.8915116,-0.0806556) (-0.8857747,-0.0848410) (-0.8795935,-0.0892920) (-0.8729262,-0.0940284)
+     (-0.8657264,-0.0990707) (-0.8579426,-0.1044398) (-0.8495173,-0.1101567) (-0.8403862,-0.1162419)
+     (-0.8304777,-0.1227148) (-0.8197115,-0.1295920) (-0.8079975,-0.1368860) (-0.7952351,-0.1446032)
+     (-0.7813113,-0.1527406) (-0.7661001,-0.1612821) (-0.7494612,-0.1701928) (-0.7312392,-0.1794127)
+     (-0.7112643,-0.1888473) (-0.6893538,-0.1983559) (-0.6653161,-0.2077378) (-0.6389595,-0.2167140)
+     (-0.6101060,-0.2249070) (-0.5786152,-0.2318182) (-0.5444207,-0.2368061) (-0.5075828,-0.2390711)
+     (-0.4683611,-0.2376561) (-0.4273055,-0.2314757) (-0.3853556,-0.2193949) (-0.3439259,-0.2003725)
+     (-0.3049352,-0.1736761) (-0.2707264,-0.1391491) (-0.2438305,-0.0974615) (-0.2265760,-0.0502443)
+     (-0.2206231,0.0000000) (-0.2265760,0.0502443) (-0.2438305,0.0974615) (-0.2707264,0.1391491)
+     (-0.3049352,0.1736761) (-0.3439259,0.2003725) (-0.3853556,0.2193949) (-0.4273055,0.2314757)
+     (-0.4683611,0.2376561) (-0.5075828,0.2390711) (-0.5444207,0.2368061) (-0.5786152,0.2318182)
+     (-0.6101060,0.2249070) (-0.6389595,0.2167140) (-0.6653161,0.2077378) (-0.6893538,0.1983559)
+     (-0.7112643,0.1888473) (-0.7312392,0.1794127) (-0.7494612,0.1701928) (-0.7661001,0.1612821)
+     (-0.7813113,0.1527406) (-0.7952351,0.1446032) (-0.8079975,0.1368860) (-0.8197115,0.1295920)
+     (-0.8304777,0.1227148) (-0.8403862,0.1162419) (-0.8495173,0.1101567) (-0.8579426,0.1044398)
+     (-0.8657264,0.0990707) (-0.8729262,0.0940284) (-0.8795935,0.0892920) (-0.8857747,0.0848410)
+     (-0.8915116,0.0806556) (-0.8968419,0.0767172) (-0.9017996,0.0730079) (-0.9064155,0.0695112)
+     (-0.9107176,0.0662113) (-0.9147313,0.0630939) (-0.9184797,0.0601453) (-0.9219840,0.0573532)
+     (-0.9252634,0.0547059) (-0.9283354,0.0521927) (-0.9312164,0.0498039) (-0.9339211,0.0475304)
+     (-0.9364631,0.0453637) (-0.9388551,0.0432964) (-0.9411085,0.0413214) (-0.9432342,0.0394322)
+     (-0.9452420,0.0376231) (-0.9471411,0.0358887) (-0.9489399,0.0342241) (-0.9506463,0.0326250)
+     (-0.9522677,0.0310874) (-0.9538107,0.0296078) (-0.9552816,0.0281828) (-0.9566864,0.0268097)
+     (-0.9580302,0.0254859) (-0.9593182,0.0242092) (-0.9605549,0.0229775) (-0.9617444,0.0217893)
+     (-0.9628908,0.0206429) (-0.9639974,0.0195371) (-0.9650675,0.0184708) (-0.9661041,0.0174430)
+     (-0.9671096,0.0164529) (-0.9680866,0.0154997) (-0.9690370,0.0145830) (-0.9699626,0.0137021)
+     (-0.9708651,0.0128566) (-0.9717459,0.0120461) (-0.9726061,0.0112700) (-0.9734467,0.0105280)
+     (-0.9742685,0.0098197) (-0.9750723,0.0091446) (-0.9758585,0.0085022) (-0.9766277,0.0078921)
+     (-0.9773801,0.0073135) (-0.9781160,0.0067660) (-0.9788356,0.0062488) (-0.9795390,0.0057613)
+     (-0.9802263,0.0053026) (-0.9808977,0.0048720) (-0.9815531,0.0044685) (-0.9821926,0.0040914)
+     (-0.9828163,0.0037395) (-0.9834242,0.0034120) (-0.9840164,0.0031079) (-0.9845931,0.0028261)
+     (-0.9851542,0.0025655) (-0.9857000,0.0023253) (-0.9862306,0.0021042) (-0.9867462,0.0019013)
+     (-0.9872470,0.0017156) (-0.9877332,0.0015460) (-0.9882051,0.0013914) (-0.9886629,0.0012511)
+     (-0.9891070,0.0011239) (-0.9895375,0.0010090) (-0.9899548,0.0009055) (-0.9903593,0.0008124)
+     (-0.9907511,0.0007291) (-0.9911307,0.0006546) (-0.9914984,0.0005883) (-0.9918545,0.0005294)
+     (-0.9921992,0.0004772) (-0.9925330,0.0004311) (-0.9928561,0.0003906) (-0.9931688,0.0003550)
+     (-0.9934715,0.0003238) (-0.9937644,0.0002965) (-0.9940477,0.0002728) (-0.9943219,0.0002521)
+     (-0.9945870,0.0002341) (-0.9948435,0.0002185) (-0.9950915,0.0002049) (-0.9953312,0.0001930)
+     (-0.9955630,0.0001827) (-0.9957869,0.0001736) (-0.9960032,0.0001656) (-0.9962122,0.0001585)
+     (-0.9964140,0.0001522) (-0.9966088,0.0001464) (-0.9967967,0.0001411) (-0.9969780,0.0001362)
+     (-0.9971527,0.0001316) (-0.9973211,0.0001272) (-0.9974833,0.0001229) (-0.9976395,0.0001188)
+     (-0.9977897,0.0001148) (-0.9979341,0.0001108) (-0.9980728,0.0001069) (-0.9982059,0.0001030)
+     (-0.9983336,0.0000991) (-0.9984560,0.0000951) (-0.9985731,0.0000912) (-0.9986850,0.0000873)
+     (-0.9987919,0.0000834) (-0.9988938,0.0000795) (-0.9989908,0.0000757) (-0.9990830,0.0000718)
+     (-0.9991704,0.0000680) (-0.9992532,0.0000642) (-0.9993313,0.0000604) (-0.9994049,0.0000567)
+     (-0.9994740,0.0000530) (-0.9995386,0.0000493) (-0.9995988,0.0000457) (-0.9996547,0.0000422)
+     (-0.9997063,0.0000387) (-0.9997536,0.0000353) (-0.9997967,0.0000319) (-0.9998356,0.0000285)
+     (-0.9998703,0.0000252) (-0.9999009,0.0000220) (-0.9999274,0.0000188) (-0.9999497,0.0000156)
+     (-0.9999680,0.0000124) (-0.9999822,0.0000093) (-0.9999923,0.0000062) (-0.9999984,0.0000031)
+     (-1.0000004,0.0000000)
+     } -- cycle;
+ \draw[polecolor,line width=1.35pt] (-1,0)--(-.2335607666,0);
+ \draw[shortcolor,line width=1.4pt] (-.0153721252,0)--(0,0);
+ \draw[supportcolor,line width=1.35pt] (0,0)--(.7856695044,0);
+ \foreach \x in {-1,-.2335607666,.7856695044}{
+    \draw[thin] (\x,-.015)--(\x,.015);}
+ \node[below left,inner sep=2pt] at (-1,-.018) {\(-1\)};
+ \node[above left,inner sep=1.5pt] at (-.235,.017) {\(-s_4^2\)};
+ \node[above,inner sep=2pt] at (.7856695044,.015) {\(\beta^2\)};
+ \node[polecolor,fill=white,inner sep=1pt] at (-.62,-.070) {poles};
+ \node[polecolor,inner sep=1pt] at (-.48,.294) {\(\Gamma\)};
+ \node[supportcolor] at (.415,-.085) {comparison interval \(J\)};
+\end{tikzpicture}
+\caption{The contours in the \(z\)-plane, with the same scale on all
+axes. Panel (a) follows Figure~1 of \cite{raja}. The prescribed zeros
+and the physical endpoint are shown schematically. In panel (b) the
+charge is distributed along \(\Gamma\), which crosses the real axis
+\(3.99205\times10^{-7}\) to the left of \(-1\) at its left intercept.
+The short green segments at the origin indicate the numerator zero
+intervals.}\label{fig:contours}
+\end{figure}
+
+\section{A bound on the whole determinant}\label{sec:energy}
+Consider the coefficient of \(v^2\) in \(F_N(\xi+v)\).
+In Andr\'eief's integral for this coefficient, two variables
+\(z_1,z_2\) lie on the contour and the remaining \(h-2\) variables
+\(x_k\) lie on the positive real axis. Taking absolute values in
+the squared Vandermonde gives the factors
+\[
+ |z_1-z_2|^2
+ \prod_{k=1}^{h-2}|(x_k-z_1)(x_k-z_2)|^2
+ \prod_{k<l}|x_k-x_l|^2 .
+\]
+The middle product is the contribution of two prescribed zeros
+in the real variables, as in \cite[\S5.2, Eq.~(5.5)]{raja}.
+The factor \(|z_1-z_2|^2\) also records the interaction between
+the two contour points. For the coefficient of \(v^j\), every pair
+of the \(j\) contour points contributes such a factor. Taking
+logarithms therefore gives a single pair energy on the union of
+the contour and the real axis for every \(j\).
+
+Define
+\[
+ I_s(z)=\int_0^s\log|z+u^2|\dd u,\qquad
+ L(z)=\sum_{i=1}^4 I_{s_i}(z)-I_1(z),\qquad
+ V(x)=2\pi\sqrt{x}-L(x)\quad(x\ge0).
+\]
+The contour weight of the slope has logarithm \(NL(z)+o(N)\) after
+the common powers of \(N\) have been removed. On the positive axis
+the corresponding external field is \(V\). Indeed the factorial products
+give Riemann sums for the \(I_s\), and the first exponential
+in the physical density gives \(2\pi\sqrt{x}\).
+Stirling's formula applied to \eqref{eq:pencil}, including the
+Vandermonde scaling under \(t=N^2z\), leaves the constant
+\begin{equation}
+ C=-2\delta+2\delta\sum_i s_i(1-\log s_i)
+            +3\delta^2-2\delta^2\log(2\delta)                  \label{eq:C}
+\end{equation}
+per \(N^2\).
+
+For a signed measure \(\alpha\), write
+\(U_\alpha(z)=\int\log|z-w|\dd\alpha(w)\) and
+\(I(\alpha)=\int U_\alpha\dd\alpha\). Fix \(J=[0,b]\).
+Section~\ref{sec:real} constructs a real signed measure \(\eta\) of
+mass \(\delta\) on \(J\) for which \(2U_\eta-V=c_J\) there. Set
+\[
+ P_J[V]=2U_\eta-c_J,\quad H_J=I(\eta)-\int V\dd\eta,\quad D_J=-C-H_J.
+\]
+Let \(G_J(z,w)\) be the positive Green function of
+\(\overline{\C}\setminus J\), and \(g_\infty(z)=G_J(z,\infty)\).
+For a finite-energy real signed measure \(\tau\) on \(\Gamma\),
+invariant under complex conjugation, let \(\widehat\tau\) be its sweep
+onto \(J\) by harmonic measure. Put
+\[
+ \nu=\eta+\tau-\widehat\tau,\quad
+ K=\int g_\infty\dd\tau,\quad c=c_J+2K,\quad
+ E_\tau=\iint G_J(z,w)\dd\tau(z)\dd\tau(w).
+\]
+We write \(G_J\tau(z)=\int G_J(z,w)\dd\tau(w)\).
+
+\begin{proposition}\label{prop:mixed}
+Suppose \(2U_\nu(x)-V(x)\le c\) for \(x\ge0\), and
+\begin{equation}
+ A\ \ge\ \max_{z\in\Gamma}\bigl(P_J[V](z)+L(z)-2G_J\tau(z)\bigr).
+                                                               \label{eq:A}
+\end{equation}
+Then
+\[
+ \limsup_{N\to\infty}\frac1{N^2}
+  \log\sup_{|v|\le e^{-AN}}|F_N(\xi+v)|\le -D_J+E_\tau .
+\]
+\end{proposition}
+\begin{proof}
+Define \(Q=V\) on the positive axis and \(Q=A-L\) on \(\Gamma\).
+The sweep identity is \(U_{\tau-\widehat\tau}=K-G_J\tau\).
+The two hypotheses give \(2U_\nu-Q\le c\) on the union of the two
+sets. For any positive finite-energy measure \(\sigma\) of mass
+\(\delta\) on this union, the logarithmic energy of the zero-mass
+measure \(\sigma-\nu\) is nonpositive \cite[Ch.~I]{safftotik}. Hence
+\begin{equation}
+  I(\sigma)-\int Q\dd\sigma
+  \le \int (2U_\nu-Q)\dd\sigma-I(\nu)
+  \le\delta c-I(\nu)=H_J+E_\tau.                             \label{eq:dual}
+\end{equation}
+For the last equality, the mutual energy of \(\eta\) and
+\(\tau-\widehat\tau\) is \(\delta K\), since \(G_J\tau=0\) on \(J\).
+Also \(I(\tau-\widehat\tau)=-E_\tau\), and
+\(\delta c_J=2I(\eta)-\int V\dd\eta\).
+
+Apply Andr\'eief's formula to the physical measure plus \(v\)
+times the contour measure representing the slope. For the coefficient
+of \(v^j\) let the empirical measure give mass \(1/N\) to each of the
+\(j\) contour nodes and \(h-j\) real nodes. Its mass is \(\delta\).
+Writing the nodes as \(t_a\), the sum
+\(N^{-2}\sum_{a\ne b}\log|t_a-t_b|\) gives the normalized logarithm
+of the squared modulus of the Vandermonde. For \(|v|\le e^{-AN}\)
+each contour node contributes external
+field \(A-L(z)\), and each real node contributes \(V(x)\).
+
+For clarity, the limiting upper estimate can first be taken on a
+compact real interval. Truncate the pair kernel from below at \(-M\).
+Its diagonal changes the normalized sum by \(O(M/N)\).
+Weak compactness of the empirical measures gives the upper bound for
+the truncated functional. Letting \(M\) increase gives the supremum
+of the untruncated functional, by compactness and monotone convergence
+of the upper bounds. For the unbounded interval one can use the compactifying
+kernel \(\log|z-w|-\tfrac12\log(1+|z|^2)-\tfrac12\log(1+|w|^2)\).
+The adjusted real field \(V(x)-\delta\log(1+x^2)\) tends to \(+\infty\)
+like \(2\pi\sqrt{x}\). This provides exponential confinement in the
+moment integral. A fixed integrable factor can be reserved before taking
+its supremum. The density at zero and its exponential tail are estimated
+in \cite[\S7.1]{davidson}. On the real axis
+\(\sum_{k=1}^{sN}\log(x+(k/N)^2)=NI_s(x)+O(\log N)\) uniformly for
+\(x\ge0\), by the monotone Riemann sums of \cite[\S7.3]{davidson}.
+On the contour, cancel the longest prefix in \(R_N\) first. Its
+remaining zeros lie in \([-s_3^2,0]\) and its poles in \([-1,-s_4^2]\).
+Both intervals are a positive distance from \(\Gamma\).
+The uniform contour Riemann-sum estimate of
+\cite[proof of Theorem~5.1]{raja} then applies to each remaining
+factorial product. These errors are \(o(N^2)\) after summation over
+the \(h\) nodes. The binomial
+factors, the arclengths, and the determinant normalizations of order
+\(h!\) likewise have logarithm \(o(N^2)\). Applying
+\eqref{eq:dual} and adding \eqref{eq:C} proves the proposition.
+\end{proof}
+
+\section{The real comparison interval}\label{sec:real}
+We take \(b=\beta^2\) with \(\beta=44319/50000=0.88638\).
+The interval \(J\) supports an auxiliary signed measure, so its
+endpoint can be chosen along with the contour charge. Put
+\[
+ c_0(u)=2+\one_{(0,1)}(u)-\sum_i\one_{(0,s_i)}(u),\quad
+ d_u=u\sqrt{b+u^2},\quad d(z)=\sqrt{-z}\sqrt{b-z}.
+\]
+The square roots are positive on the negative real axis.
+For \(x>0\), \(V'(x)=\int_0^\infty c_0(u)/(x+u^2)\dd u\).
+Let \(\omega\) be the arcsine probability measure on \(J\).
+The measure with boundary value \(2U_\eta=V+c_J\) is given by
+\begin{equation}
+ \frac{\dd\eta}{\dd\omega}(x)
+ =\delta+\frac12\int_0^\infty c_0(u)
+                \left(\frac{d_u}{x+u^2}-1\right)\dd u .
+                                                           \label{eq:eta}
+\end{equation}
+Indeed \(d_u/(x+u^2)\) is the density relative to \(\omega\) of the
+harmonic measure of \(J\) seen from \(-u^2\). Each parenthesis has
+mean zero. Sweeping the logarithmic source at \(-u^2\) gives its
+boundary value on \(J\) up to a constant, which proves the assertion.
+The possible logarithmic singularity of the density at \(x=0\) is
+integrable against \(\omega\).
+
+Write \(x=b(1+\cos\theta)/2\) and
+\[
+ r_u=\frac{\sqrt{b+u^2}-u}{\sqrt{b+u^2}+u},\qquad
+ v_j=\int_0^\infty c_0(u)r_u^j\dd u,\qquad V_0=\int V\dd\omega .
+\]
+The \(j\)th cosine coefficient of \(V\) is \(2(-1)^{j+1}v_j/j\).
+The cosine moments of \(\eta\) are \((-1)^jv_j/2\) for \(j\ge1\).
+Substituting in the cosine expansion of \(\log|x-y|\) gives
+\begin{equation}
+ H_J=\delta^2\log(b/4)-\delta V_0+
+               \frac12\sum_{j\ge1}\frac{v_j^2}{j}.           \label{eq:H}
+\end{equation}
+All integrations in this formula reduce to real endpoint values. For
+example, if \(y_s=\beta/(s+\sqrt{s^2+\beta^2})\), the substitution
+\(u=\beta\sinh t\) gives
+\[
+ \int_0^s r_u^j\dd u
+  =\frac{\beta}{2}\left(\frac{1-y_s^{2j-1}}{2j-1}
+                         +\frac{1-y_s^{2j+1}}{2j+1}\right).
+\]
+At \(s=\infty\) use \(y_s=0\). In particular
+\(|v_j|\le\|c_0\|_\infty\beta\,2j/(4j^2-1)\). After \(12\,288\)
+terms the omitted part of \eqref{eq:H} is less than
+\(2.927\cdot10^{-9}\).
+
+It remains to check the real-axis hypothesis of
+Proposition~\ref{prop:mixed}. Equality holds on \(J\). For \(x>b\),
+the Cauchy transform of \eqref{eq:eta} and the sweep identity give
+\begin{align}
+ (2U_\nu-V)'(x)&=\frac{R(x)}{\sqrt{x(x-b)}},\nonumber\\
+ R(x)&=2\delta+\int_0^\infty c_0(u)
+            \left(\frac{d_u}{x+u^2}-1\right)\dd u
+       -2\operatorname{Re}\int_\Gamma\frac{d(z)}{x-z}\dd\tau(z).
+                                                          \label{eq:R}
+\end{align}
+Put \(u_*=s_2\) and \(S_b=\int_0^\infty
+c_0(u)u/(b+u^2)^{3/2}\dd u\).
+The function \(c_0\) is nonpositive below \(u_*\) and nonnegative above.
+The multiplier \((b+u^2)/(x+u^2)\) is increasing in \(u^2\).
+Also \(|d(z)/(b-z)|\le1\) and \(|x-z|\ge x+u_*^2\) on \(\Gamma\).
+Subtracting \(R(b)\) in \eqref{eq:R} yields
+\begin{equation}
+ R(x)\le R(b)-\frac{x-b}{x+u_*^2}
+          \bigl((b+u_*^2)S_b-2\|\tau\|_{\TV}\bigr).         \label{eq:guard}
+\end{equation}
+Define \(J_0(\beta)=\int_0^\infty c_0(u)(1-u/\sqrt{u^2+\beta^2})\dd u\).
+Then \(S_b=J'_0(\beta)/\beta\), and
+\[
+ -R(b)=J_0(\beta)-2\delta+
+             2\operatorname{Re}\int_\Gamma\sqrt{\frac{-z}{b-z}}\dd\tau(z).
+\]
+For the charge specified below, the last expression exceeds
+\(0.00017174\). The parenthesis in \eqref{eq:guard} exceeds \(1.6216\).
+Consequently \(2U_\nu-V\) decreases to the right of \(J\), which gives
+the required inequality on the whole positive axis.
+
+\section{The contour charge and its energy}\label{sec:charge}
+We use the image under \eqref{eq:curve} of the real, even density
+\begin{equation}
+ \dd\tau(z(\theta))=
+ \left(c_0^*+2\sum_{j=1}^{126}c_j^*\cos(j\theta)\right)
+              \frac{\dd\theta}{2\pi}.                         \label{eq:charge}
+\end{equation}
+The rational coefficients are given in Appendix~\ref{app:charge}.
+The mass is \(c_0^*=0.112036280613\). Parseval gives
+\(\|\tau\|_{\TV}\le((c_0^*)^2+2\sum_{j\ge1}(c_j^*)^2)^{1/2}
+ <0.175269953\), the bound used in \eqref{eq:guard}.
+In the disk coordinate
+\[
+ q(z)=-\frac{b}{(\sqrt{-z}+\sqrt{b-z})^2},\qquad
+ G_J(z,w)=\log\left|\frac{1-q(z)\overline{q(w)}}{q(z)-q(w)}\right|,
+\]
+one has \(\sup_\Gamma |q|<0.362181\).
+The harmonic continuation of the real field has a convenient expression
+in this coordinate. With \(v_j,V_0\) from Section~\ref{sec:real},
+\[
+ P_J[V](z)=V_0-2\delta\log|q(z)|
+       +2\operatorname{Re}\sum_{j\ge1}
+                 \frac{(-1)^{j+1}v_j}{j}\,q(z)^j .
+\]
+Its boundary values on \(J\) are \(V\), by the cosine expansion,
+and its logarithmic growth at infinity is \(2\delta\log|z|+O(1)\).
+These properties determine the continuation. The field calculation
+retains \(65\) terms and uses the bound for \(|v_j|\) following
+\eqref{eq:H} on the geometric tail.
+
+The singular part of the Green kernel can be integrated exactly.
+Write \(a=(\ell-r)/2\), \(v=(\theta+\phi)/2\),
+\(u=(\theta-\phi)/2\). From the sine difference identity one finds
+\begin{align}
+ -\log|w(\theta)-w(\phi)|
+   &=-\log|e^{i\theta}-e^{i\phi}|+K_0(\theta,\phi),\nonumber\\
+ K_0(\theta,\phi)
+   &=-\frac12\log\left(\sin^2v+
+          \left[\sum_{j=1}^8h_j\cos(jv)U_{j-1}(\cos u)\right]^2
+                                     \right).                 \label{eq:K0}
+\end{align}
+The energy contribution of the first term equals
+\(\sum_{j=1}^{126}(c_j^*)^2/j\). Passing from \(w\) to \(z\)
+adds \(\log|1+\kappa w(\theta)|+\log|1+\kappa w(\phi)|
+-\log(a(1-\kappa^2))\). For the remaining Green terms the identity
+\[
+ z-z'=-\frac b4\,\frac{(q-q')(1-qq')}{qq'}
+\]
+follows from the inverse map \(z=b(2+q+q^{-1})/4\).
+Conjugate symmetry makes the moments \(\int q^j\dd\tau\) real.
+The integrals of the smooth disk logarithms thus reduce to convergent
+moment series. For example, the integral of
+\(\log|1-q\overline{q'}|\) against \(\dd\tau\,\dd\tau'\)
+is \(-\sum_{j\ge1}|\int q^j\dd\tau|^2/j\).
+
+To bound \eqref{eq:K0}, the checker encloses both complex factors
+\(\sin v\pm i\sum_jh_j\cos(jv)U_{j-1}(\cos u)\). Varying one angle
+at a time in a strip of half-width \(1/80\) leaves a lower bound
+of \(0.00583\) for their moduli. The periodic trapezoidal rule with
+\(5120\) nodes then bounds the Fourier aliases by geometric tails.
+The calculation projects the regular potential through mode \(2370\),
+retains the first \(440\) modes for point evaluation, and bounds the
+discarded part in absolute value. The bound for the separately
+computed disk moments uses \(8192\) periodic midpoint nodes.
+Finally, on a normalized angular subinterval of width \(h_0\), the
+larger endpoint enclosure for the field in \eqref{eq:A} is increased
+by \(h_0^2\sup|f''|/8\). Subdivision stops when this upper value is
+below the proposed cap. The upper half of the contour requires
+\(74\,724\) subintervals. The resulting bounds are
+\begin{equation}
+ \max_\Gamma(P_J[V]+L-2G_J\tau)\le6.63767067980409387,\qquad
+ E_\tau\le0.05974652002294048.                             \label{eq:AE}
+\end{equation}
+
+\section{Divisibility at a prime}\label{sec:prime}
+For a rational polynomial let \(v_p^G\) be the least \(p\)-adic
+valuation of its coefficients. Taking the reciprocal of the rational
+content of \(F_N\) gives a positive rational \(a_N\) for which
+\(P_N=a_NF_N\) is primitive integral. Hence
+\[
+ \log a_N=-\sum_{p\ {\rm prime}} v_p^G(F_N)\log p .
+\]
+A common factor of \(p\) in the coefficients contributes a saving,
+and a denominator divisible by \(p\) contributes a cost. We may take
+the strongest available lower bound for \(v_p^G(F_N)\) separately at
+each prime. We bound \(\limsup N^{-2}\log a_N\) by \(\Lambda\).
+The scalar \(S_N\) of
+\eqref{eq:pencil} occurs both in this calculation and in \eqref{eq:C}.
+
+Set \(x=N/p\). For \(1\le c\le(p-1)/2\), let \(n_c\) be the number of
+indices \(1\le j\le N\) congruent to \(c\) or \(-c\bmod p\).
+Let \(n_{i,c}\) be the analogous count up to \(m_i\). A partition
+\(I_L\sqcup I_R=\{1,2,3,4\}\) writes the numerator as a row factor
+times a column factor. Put \(b_{s,c}=\sum_{i\in I_s}n_{i,c}\).
+The matrix in the monomial basis depends only on their product, so
+valuation bounds from distinct partitions apply to the same
+determinant. Transposition identifies the complementary choices.
+
+\subsection{Local bases and reflected classes}
+Fix a compact prime band \(0<b_0\le p/N\le b_1\le1\).
+Reserve a fixed number \(L_0\) of basis elements at zero, chosen
+larger than \(10(1+\delta+\sum_i s_i)/b_0+10\).
+On side \(s\) choose multiplicities
+\[
+ k_{s,c}=T_s-b_{s,c}+e_{s,c},\qquad e_{s,c}\in\{0,1\},\qquad
+ L_0+\sum_{c>0} k_{s,c}=h .
+\]
+Here \(T_s\) is the integer part of
+\((h-L_0+\sum_{c>0}b_{s,c})/((p-1)/2)\). Distribute the extra
+indices in decreasing order of \((n_c,b_{s,c})\),
+breaking ties in increasing order of \(c\). Use the partition wherever
+these multiplicities are nonnegative. With \(u_0=t\) and
+\(u_c=t+c^2-cp\), the polynomials
+\(u_c^i\prod_{d\ne c}u_d^{k_{s,d}}\), \(0\le i<k_{s,c}\),
+including \(k_{s,0}=L_0\), form a unimodular basis at \(p\).
+Reduction modulo \(p\) gives the primary summands at distinct nodes
+\(-c^2\).
+
+The cubic local functional and its reflection identity are given in
+\cite[Eqs.~(16)--(17)]{davidson}. Litsey uses reflection in the
+quintic setting \cite[\S6]{litsey}. The two-window cubic rank bound
+is \cite[Theorem~3.1]{raja}. We describe the local
+calculation for four prefixes. The weight of an ordinary row or column is
+\[
+ w_{s,c,i}=i+b_{s,c}-(n_c+2)/2.
+\]
+The valuation of a paired entry is at least the sum of its weights.
+Indeed in the substitution \(t=-(d+pY)^2\), each numerator factor
+congruent to \(-d^2\) contributes one local order. At a foreign
+nonzero class the excess over the required order is at least
+\(1+e_{s,d}-e_{s,c}+(n_c-n_d)/2\ge0\). The pole counts differ by
+at most one and the larger counts have priority for extra indices.
+At a surviving pole \(-j^2\) of class \(d\),
+\(v_p(D'_N(-j^2))=n_d-1\). The loss from the cubic harmonic number
+in \eqref{eq:functional} is at most three on this band. On the
+polynomial quotient the same estimate follows from Bernoulli
+distribution, applied on each residue class to the derivative of
+\((d+pY)^3Q(-(d+pY)^2)\), as in
+\cite[Lemma~4.1 and the proof of Theorem~4.3]{davidson}.
+More explicitly, if the partial fraction decomposition of the product
+of two basis vectors and the four prefixes divided by \(D_N\) has
+polynomial part \(Q\), then
+\[
+ \J_X(Q)=\frac1{2p^2}\sum_{d=0}^{p-1}
+  {\cal B}_Y\frac{\mathrm d}{\mathrm dY}
+       \bigl((d+pY)^3Q(-(d+pY)^2)\bigr),\qquad {\cal B}_Y(Y^j)=B_j .
+\]
+This follows first on monomials from the distribution identity for
+Bernoulli polynomials. For total weight \(W\) the simple residues
+have valuation at least \(W+3\). Subtracting their contributions
+before division by \(D_N\) gives Gauss order at least \(W+2\)
+for \(Q(-(d+pY)^2)\). On a fixed band \(W\) is bounded. The
+coefficients of degree \(j\) before differentiation have valuation
+at least \(j\) by integrality, so degrees \(j\ge p\) cannot affect
+the leading symbol, even after a Bernoulli denominator.
+The zero-class reserve absorbs the doubled local orders at zero.
+Its total cost per prime is bounded on each fixed band. Summing the
+ordinary weights gives the contribution
+\begin{equation}
+ \frac12\sum_{s,c}k_{s,c}(k_{s,c}+2b_{s,c}-n_c-3).          \label{eq:weights}
+\end{equation}
+
+Let \(E\) be the sites with even \(n_c\) and \(G\subset E\) the sites
+with every \(n_{i,c}\) even. The signed roots of each prefix in a class
+occur in the successive order \(0,-1,1,-2,2,\ldots\) in the local
+variable \(Y\). Even prefix counts give a reflection-invariant local
+factor. To see the parity of the leading cubic functional, write
+\(K=\{a:1\le|c+pa|\le N\}\), \(L_K(Y)=\prod_{a\in K}(Y-a)\),
+and let \(I_P\) be the remainder of a local numerator \(P\) modulo
+\(L_K\). Its simple residues and its polynomial part give, up to a
+common unit,
+\[
+ \sum_{a\in K}\frac{H_{\max(a,-1-a)}^{(3)} P(a)}{L_K'(a)}
+      +\frac12{\cal B}_Y\!\left(\left(\frac{P-I_P}{L_K}\right)'\right).
+\]
+Indeed \(p^3H_{|c+pa|-1}^{(3)}
+\equiv H_{\max(a,-1-a)}^{(3)}\pmod p\). For even \(\#K\) the
+reflection fixes \(K,L_K\) and this harmonic weight, and reverses
+the sign of \(L_K'\). The derivative of the reflected polynomial
+quotient also changes sign, since
+\({\cal B}_Y(f(-1-Y))={\cal B}_Y(f(Y))\).
+At a site of \(G\) the local prefixes are fixed as well.
+Thus monomials of the same parity in
+\(Y+1/2\) pair to zero. At other sites of \(E\) we use the dimension
+bound on the same local pairing. An extra site's top coordinate can
+also reach the next degree at a nonextra site. The rank estimate in
+Appendix~\ref{app:rank} accounts for these coordinates before taking
+the determinant. If \(h_s^E=\sum_{c\in E}k_{s,c}\) and \(r_0\) bounds
+the rank of the integral-weight block, the gain over
+\eqref{eq:weights} is at least \((h_L^E+h_R^E)/2-r_0\), up to
+the bounded reserve cost. Each null vector gains half a weight by
+integrality against the complementary half-integral block. The
+two sides can be lifted separately.
+
+\subsection{The complementary polynomial rank}
+There is another useful estimate when \(1<x<3\). At a site with
+counts \(n=n_c\), \(b_c=\sum_i n_{i,c}\), choose \(k\) residue nodes.
+Their number is bounded by \(n-\max_i n_{i,c}\). The two
+Vandermonde determinants in their minor give valuation at least
+\(k(k-1)\). At most \(n-2\) indices incur the cubic harmonic loss.
+The resulting pole cost is bounded above by
+\[
+                 3\min(k,n-2)+k(n-b_c-k).
+\]
+At an empty numerator site with \(n=2\), the two opposite residues
+have cancelling leading coefficients and their combined evaluation
+is integral by the low-node pairing in
+\cite[proof of Proposition~5.1]{davidson}. They may be absorbed into the
+integral part there.
+
+For the complementary polynomial part, let \(m=(p-1)/2\),
+\(\epsilon=(-1)^m\). For the integral quotient at infinity one uses
+\[
+ p\J_X([R]_+)\equiv
+ -\tfrac12[t^{-1}]_\infty\,\frac{R(t)}{(t^m-\epsilon)^2}\pmod p.
+\]
+On a monomial of degree \(jm-1\), both sides give
+\(-(j-1)\epsilon^j/2\), by von Staudt--Clausen. The other degrees
+give zero. The selected nodes supply \(k\) zeros in each complementary
+factor. The square in the denominator adds two orders, so the
+remaining pole order is at most \((n+2-b_c-2k)_+\).
+The residue pairing factors through the local polynomial quotient of
+this dimension, giving the same upper bound for its rank.
+There is a further bound on the polynomial part. The first
+nonintegral cubic Bernoulli moment occurs at degree \(p-2\),
+since the coefficient of \(B_{p-1}\) in the earlier moment is
+divisible by \(p\). Thus, in units of \(p\), the rank of the
+possible nonintegral polynomial block is bounded asymptotically by
+\[
+       T(x)=\bigl((\textstyle\sum_i s_i+2\delta-1)x-1\bigr)_+ .
+\]
+For the monomial estimate, we use the mixed-minor argument of
+\cite[Proposition~5.1]{davidson} and \cite[Theorem~2.1]{raja}.
+Give these
+polynomial dimensions weight one. At each residue site give its
+\(j\)th available node the positive part of the incremental cost
+\(3\one_{j\le n-2}+n-b_c-2j+1\). Integral pairs at empty
+two-node sites have already been absorbed. Sum the largest \(h\)
+weights, allowing the unused dimensions weight zero.
+The calculation compares this bound with the complementary rank
+estimate and the admissible partition estimates. For \(p>N\),
+the simple residues are integral singly or in reflected pairs.
+The cost before scalar normalization, divided by \(p\), is then
+at most \(\min(T(x),\delta x)+o(1)\).
+
+\subsection{Integration of the prime costs}
+With \(y=c/p\in(0,1/2)\), the count for length \(vN\) is, away from
+endpoints,
+\[
+ \ell_v(x,y)=1+\lfloor vx-y\rfloor+\lfloor vx+y\rfloor .
+\]
+Its integral in \(y\) is \(vx\).
+For a fixed compact \(x\)-range the counting errors at the finitely
+many floor and allocation boundaries are \(O(1)\) per prime off
+small neighborhoods of the walls. The weighted prime number theorem,
+followed by shrinking those neighborhoods, integrates each cost
+against \(x^{-3}\dd x\). The scalar in \eqref{eq:pencil} has
+limiting valuation divided by \(p\) equal to
+\[
+ 2\delta x\left(\lfloor x\rfloor-\sum_i\lfloor s_i x\rfloor\right)
+ -2J_1(\delta x),\qquad
+ J_1(t)=t\lfloor2t\rfloor-\tfrac14\lfloor2t\rfloor(\lfloor2t\rfloor+1).
+\]
+For the very small primes, apply the interpolation argument of
+\cite[proof of Lemma~5.2]{davidson}. For the present windows its integer-valued
+input is \(D_m(-a^2)/(m!)^2=(-1)^m\binom{a-1}{m}\binom{a+m}{m}\).
+The product of four such polynomials still has degree \(O(N)\) and
+is integer-valued. The resulting local loss is \(O(h\log_p(C_1N))\).
+Summing below \(N/M\) and dividing by \(N^2\) gives \(O(1/M)+o(1)\).
+This justifies passage from fixed bands to the infinite integral.
+
+On each finite chamber the admissible costs are affine in \(x\).
+For a line \(u+vx\) on \([l,r]\) the weighted integral is exactly
+\(u(l^{-2}-r^{-2})/2+v(l^{-1}-r^{-1})\). We take the least available
+upper bound on each chamber, dividing also at intersections of lines.
+The outer contribution through \(x=3\) and the upper sum from \(3\)
+to \(X_0=3600\), respectively, are
+\[
+      \frac{21367344797}{19660800000},\qquad
+      -\frac{176175027911985576}{10^{18}} .
+\]
+The negative second term records the net divisibility gained on
+\(3\le x\le X_0\).
+
+For \(x>X_0\) the cost has common leading term \(xF(x)\), with
+\[
+             F(x)=2\delta\left(1+\{x\}-\sum_i\{s_i x\}\right).
+\]
+The contribution of the leading term satisfies
+\[
+ \int_{X_0}^\infty F(x)x^{-2}\dd x\le-0.00026359348405612358.
+\]
+For example, with \(t>0\), repeated integration by parts gives
+\[
+ \int_X^\infty\frac{\{t x\}-1/2}{x^2}\dd x
+  =-\sum_{j=2}^8\frac{B_j(\{tX\})}{j\,t^{j-1}X^j}+\varepsilon,
+ \qquad |\varepsilon|\le\frac{1}{240\,t^7X^8}.
+\]
+The error bound follows from \(\sup_{0\le u\le1}|B_8(u)|=1/30\).
+Applying this formula at \(t=1,s_1,s_2,s_3,s_4\) gives the stated
+rational upper estimate. For the bounded remainder we may drop
+the nonnegative reflection gain. Put \(f_v(x)=B_2(\{vx\})\),
+\(B_2(t)=t^2-t+1/6\), and \(H_s=\delta+\sum_{i\in I_s}s_i\).
+For a partition the resulting upper integrand is
+\begin{align}
+ 8Q_I(x)={}&\tfrac53-4f_{2\delta}-2f_2
+    +\sum_i(-2f_{2s_i}-2f_{1-s_i}+2f_{1+s_i})\nonumber\\
+ &+4\sum_{\substack{i<j\\i,j\ {\rm on\ the\ same\ side}}}
+      (f_{s_i-s_j}-f_{s_i+s_j})
+    +\sum_{s=L,R}(f_{2H_s}+f_{2(H_s-1)}).                \label{eq:cov}
+\end{align}
+To see the covariance terms, put \(B_s=b_s-2(H_s-\delta)x\),
+\(D=\ell_1-2x\), and \(\eta_s=e_s-\{2H_sx\}\). The centered length
+is \(k_s-2\delta x=\eta_s-B_s\). Its quadratic contribution in
+\eqref{eq:weights}, with the sign of a denominator cost, becomes
+\(B_s^2-\eta_s^2+\eta_sD-B_sD\). On the half interval with uniform
+probability the covariance of two folded counts of lengths \(a,b\)
+equals \(f_{a-b}-f_{a+b}\), by integrating their two floor
+functions. The covariance of nested indicators of means \(u,v\)
+is \(\min(u,v)-uv\). Substitution and the scalar fractional term
+\(\tfrac12\{2\delta x\}(1-\{2\delta x\})\) give \eqref{eq:cov}.
+
+Each \(Q_I\) has period \(12800\). Its unweighted integral on a bin
+of width \(1/256\) is rational, by the primitive \(B_3(\{vx\})/(3v)\)
+for \(v\ne0\). The checker takes the smallest such upper integral
+on each bin and sums over \(512\) periods. The coefficient sums in
+\eqref{eq:cov} give \(|Q_I|\le16\). Variation of \(x^{-3}\) costs
+at most \(16/(256X_0^3)\). The unvisited tail costs at most
+\(8/(X_0+512\cdot12800)^2\). With outward rounding the whole
+remainder contributes at most \(5791446511000/10^{21}\).
+Combining the four terms gives
+\begin{equation}
+      \limsup_{N\to\infty}\frac{\log a_N}{N^2}
+                      \le\Lambda\le0.91036074133917109.       \label{eq:La}
+\end{equation}
+
+\section{The numerical bounds and their verification}\label{sec:cert}
+The four estimates in Table~\ref{tab:rates} come from distinct parts
+of the determinant. The decay \(D_J\) comes from the real interval,
+the cost \(\Lambda\) from clearing the rational content, and the
+pair \(A,E\) from the field and Green energy of the contour charge.
+We use the displayed decimals as exact rationals.
+
+\begin{table}[htbp]\centering
+\caption{Directed bounds for the four-window determinant. Here
+\(g=D_J-\Lambda-E_\tau\).}\label{tab:rates}
+\begin{tabular}{@{}lll@{}}\toprule
+Quantity & Direction & Certified endpoint\\ \midrule
+Degree rate \(\gamma\)       & exact       & \(3307/6400\)\\
+Real-interval decay \(D_J\)  & lower bound & \(1.71376719221974150\)\\
+Denominator cost \(\Lambda\) & upper bound & \(0.91036074133917109\)\\
+Contour field in \eqref{eq:A} & upper bound \(A\)& \(6.63767067980409387\)\\
+Green energy \(E_\tau\)      & upper bound \(E\)& \(0.05974652002294048\)\\
+Decay after all costs \(g\)  & lower bound & \(0.74365993085762993\)\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Equation~\eqref{eq:H} and the real-axis estimate \eqref{eq:guard}
+give the real part of Proposition~\ref{prop:mixed}.
+Equation~\eqref{eq:AE} supplies its contour hypothesis.
+Multiplying by the scalar \(a_N\) from Section~\ref{sec:prime}
+costs at most \(\exp((\Lambda+o(1))N^2)\) by \eqref{eq:La}.
+Subtracting the two upper costs in Table~\ref{tab:rates} from the
+lower real decay gives its last entry, which is positive.
+Lemma~\ref{lem:transfer} and exact rational division now give
+\[
+ \mu(\zeta(3))\le
+ \frac{3307}{6400}\,
+ \frac{6.63767067980409387}{0.74365993085762993}
+ =\frac{2195077693811213842809}{475942355748883155200}
+ <4.612066287644 . \qedhere
+\]
+\end{proof}
+
+\subsection{Reproducing the computation}
+The numerical supplement contains the rational window and contour data,
+the four programs that produce the directed bounds, and their outputs.
+The prime calculation integrates the piecewise affine bounds with
+integer arithmetic. A second calculation integrates the periodic
+remainder in \eqref{eq:cov}. The real-energy calculation uses directed
+decimal intervals. The contour calculation uses binary intervals,
+with MPFR enclosures for the elementary functions.
+The final comparison uses the hexadecimal endpoints of the binary
+intervals, so it can be repeated with rational arithmetic alone.
+The command \texttt{python3 verify.py} checks the supplied outputs,
+the geometry conditions, and the rational inequality above. The
+supplement gives the commands for regenerating all four outputs.
+
+As a separate check on the four-window construction, the second
+author tested determinants at \(N=32\) and \(N=64\) using exact
+rational \(p\)-adic Gauss valuations and Cholesky positivity tests.
+He also checked the cubic Bernoulli congruence in \(680\) cases
+using exact arithmetic.
+
+\appendix
+\section{A rank count for the reflected classes}\label{app:rank}
+Use the sets \(G\subset E\) and multiplicities \(k_{s,c}\) of
+Section~\ref{sec:prime}. For \(i=0,1\), put
+\(p_i(k)=\lfloor(k+1-i)/2\rfloor\), the number of integers
+\(0\le j<k\) of parity \(i\). Fix a side \(s\), write \(t\) for
+the other side, and restrict trials to the monomials of parity \(i\)
+on \(G\). Subtracting the number of opposite-parity tests on \(G\)
+leaves
+\[
+ u_i=\sum_{c\in G}\bigl(p_i(k_{s,c})-p_{1-i}(k_{t,c})\bigr).
+\]
+Only an extra site's top coordinate can enter a nonextra site
+above its nominal range of degrees. To count the conditions this
+imposes, form the following four numbers.
+\begin{align*}
+ T_s&=\#\{c\in G:e_{s,c}=1,\ k_{s,c}>0,\ k_{s,c}-1\equiv i\pmod2\},\\
+ B_s&=\#\{c\in E:e_{s,c}=0,\ (c\notin G\ \text{or}\ k_{s,c}\not\equiv i\pmod2)\},\\
+ T_t&=\#\{c\in E:e_{t,c}=1,\ k_{t,c}>0,\
+                 (c\notin G\ \text{or}\ k_{t,c}-1\equiv i\pmod2)\},\\
+ B_t&=\#\{c\in G:e_{t,c}=0,\ k_{t,c}\not\equiv i\pmod2\}.
+\end{align*}
+At most \(\min(T_s,B_s)\) constraints keep the trials zero off \(G\)
+and of pure parity on \(G\). Once the opposite-parity tests have
+been included in \(u_i\), the remaining extra tops on the test
+side impose at most \(\min(T_t,B_t)\) further constraints.
+The trials for the two parities have disjoint coordinate supports.
+Writing \(y_+=\max(y,0)\), we obtain the following lower bound on
+the nullity on side \(s\), namely
+\[
+ \nu_s^{(1)}=\sum_{i=0}^1
+        \bigl(u_i-\min(T_s,B_s)-\min(T_t,B_t)\bigr)_+ .
+\]
+For a second bound, delete all extra top trial coordinates.
+At \(c\in E\) put \(a_c=(k_{s,c}-e_{s,c})_+\) and
+\(b_c=k_{t,c}+1-e_{t,c}\). The remaining trials are supported at
+their own sites. Each site gains at least \((a_c-b_c)_+\).
+At \(c\in G\), pairing opposite parities improves this to
+\(\sum_{i=0}^1(p_i(a_c)-p_{1-i}(b_c))_+\).
+Let \(\nu_s^{(2)}\) be the sum of these bounds over \(E\) and set
+\(\nu_s=\max(\nu_s^{(1)},\nu_s^{(2)})\). Applying the argument
+on both sides gives
+\[
+         r_0=\min(h_L^E-\nu_L,h_R^E-\nu_R).
+\]
+Completing the two nullspaces to bases over the residue field gives
+the gain \((h_L^E+h_R^E)/2-r_0\) used after \eqref{eq:weights}.
+
+\section{The cosine coefficients of the contour measure}\label{app:charge}
+The entries below are the integers \(a_j=10^{12}c_j^*\) in
+\eqref{eq:charge}. Together with \eqref{eq:parameters},
+\eqref{eq:curve} and \(\beta=44319/50000\), they specify the
+measure and its support.
+
+\begingroup\small
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{.94}
+\begin{longtable}{@{}rr@{\hspace{1.1em}}rr@{\hspace{1.1em}}rr@{\hspace{1.1em}}rr@{}}
+\toprule
+\(j\) & \(a_j\) & \(j\) & \(a_j\) & \(j\) & \(a_j\) & \(j\) & \(a_j\)\\ \midrule
+\endfirsthead
+\multicolumn{8}{c}{Cosine coefficients (continued)}\\[2pt]
+\toprule
+\(j\) & \(a_j\) & \(j\) & \(a_j\) & \(j\) & \(a_j\) & \(j\) & \(a_j\)\\ \midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\(0\) & \(112036280613\) & \(32\) & \(-3788145336\) & \(64\) & \(-920443367\) & \(96\) & \(-157086305\)\\
+\(1\) & \(49590475249\) & \(33\) & \(-3434355945\) & \(65\) & \(-418751856\) & \(97\) & \(132977541\)\\
+\(2\) & \(-10548166472\) & \(34\) & \(-2526437784\) & \(66\) & \(129331012\) & \(98\) & \(392111080\)\\
+\(3\) & \(-39398289890\) & \(35\) & \(-1252333039\) & \(67\) & \(632311323\) & \(99\) & \(583622553\)\\
+\(4\) & \(-42314870674\) & \(36\) & \(127719843\) & \(68\) & \(1006610437\) & \(100\) & \(681117344\)\\
+\(5\) & \(-33433298657\) & \(37\) & \(1383045782\) & \(69\) & \(1197579622\) & \(101\) & \(675048517\)\\
+\(6\) & \(-21655226757\) & \(38\) & \(2299139606\) & \(70\) & \(1179986154\) & \(102\) & \(570872063\)\\
+\(7\) & \(-7064879054\) & \(39\) & \(2757460530\) & \(71\) & \(967955783\) & \(103\) & \(388715450\)\\
+\(8\) & \(6068985611\) & \(40\) & \(2705034065\) & \(72\) & \(603307319\) & \(104\) & \(157934178\)\\
+\(9\) & \(14395857790\) & \(41\) & \(2197808918\) & \(73\) & \(154476567\) & \(105\) & \(-85569202\)\\
+\(10\) & \(17278121213\) & \(42\) & \(1345732920\) & \(74\) & \(-302323860\) & \(106\) & \(-307423259\)\\
+\(11\) & \(16218983525\) & \(43\) & \(325674885\) & \(75\) & \(-689963912\) & \(107\) & \(-478646963\)\\
+\(12\) & \(12249597291\) & \(44\) & \(-685753005\) & \(76\) & \(-948906311\) & \(108\) & \(-578073905\)\\
+\(13\) & \(6736007928\) & \(45\) & \(-1510554675\) & \(77\) & \(-1041170499\) & \(109\) & \(-597894665\)\\
+\(14\) & \(898641784\) & \(46\) & \(-2028259686\) & \(78\) & \(-959475555\) & \(110\) & \(-540493487\)\\
+\(15\) & \(-4013377636\) & \(47\) & \(-2164766221\) & \(79\) & \(-723334733\) & \(111\) & \(-418822920\)\\
+\(16\) & \(-7397830979\) & \(48\) & \(-1927212006\) & \(80\) & \(-378652077\) & \(112\) & \(-253390677\)\\
+\(17\) & \(-8867519475\) & \(49\) & \(-1373160330\) & \(81\) & \(15108504\) & \(113\) & \(-67664514\)\\
+\(18\) & \(-8538665733\) & \(50\) & \(-620832364\) & \(82\) & \(391170509\) & \(114\) & \(113691902\)\\
+\(19\) & \(-6695177219\) & \(51\) & \(195889170\) & \(83\) & \(690097840\) & \(115\) & \(270813852\)\\
+\(20\) & \(-3939122338\) & \(52\) & \(930746962\) & \(84\) & \(865915172\) & \(116\) & \(388795589\)\\
+\(21\) & \(-829399219\) & \(53\) & \(1468936339\) & \(85\) & \(896192319\) & \(117\) & \(459311775\)\\
+\(22\) & \(2011614756\) & \(54\) & \(1726450729\) & \(86\) & \(781201981\) & \(118\) & \(482121200\)\\
+\(23\) & \(4167365177\) & \(55\) & \(1679674974\) & \(87\) & \(545864185\) & \(119\) & \(462551443\)\\
+\(24\) & \(5320770109\) & \(56\) & \(1349271724\) & \(88\) & \(231708707\) & \(120\) & \(410450040\)\\
+\(25\) & \(5427147710\) & \(57\) & \(809771141\) & \(89\) & \(-107704285\) & \(121\) & \(337443528\)\\
+\(26\) & \(4561339590\) & \(58\) & \(159268038\) & \(90\) & \(-418065223\) & \(122\) & \(257912630\)\\
+\(27\) & \(3005265450\) & \(59\) & \(-483835154\) & \(91\) & \(-651118234\) & \(123\) & \(180602011\)\\
+\(28\) & \(1075061662\) & \(60\) & \(-1014919047\) & \(92\) & \(-774348694\) & \(124\) & \(113838402\)\\
+\(29\) & \(-839559335\) & \(61\) & \(-1347791695\) & \(93\) & \(-772041419\) & \(125\) & \(60686644\)\\
+\(30\) & \(-2434683924\) & \(62\) & \(-1439270210\) & \(94\) & \(-650719417\) & \(126\) & \(32780991\)\\
+\(31\) & \(-3451191161\) & \(63\) & \(-1283340438\) & \(95\) & \(-432973174\) &  & \\
+\end{longtable}
+\endgroup
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1.5pt plus .3pt}
+\bibitem{apery}
+R. Ap\'ery, \emph{Irrationalit\'e de \(\zeta(2)\) et \(\zeta(3)\)},
+Ast\'erisque \textbf{61} (1979), 11--13.
+
+\bibitem{beukers}
+F. Beukers, \emph{A note on the irrationality of \(\zeta(2)\) and
+\(\zeta(3)\)}, Bull. London Math. Soc. \textbf{11} (1979), 268--272.
+
+\bibitem{davidson}
+M. Davidson, \emph{A new irrationality bound for \(\zeta(3)\), via
+Pearson determinants}, preprint, November 2026.
+\url{https://github.com/morley988/improved-irrationality-measure-of-zeta3}.
+
+\bibitem{davidson5}
+M. Davidson, \emph{An irrationality measure for \(\zeta(5)\) from
+factorial windows}, preprint, November 2026.
+
+\bibitem{dv}
+R. Dvornicich and C. Viola, \emph{Some remarks on Beukers' integrals},
+in \emph{Number Theory (Budapest, 1987)}, Colloq. Math. Soc.
+J\'anos Bolyai \textbf{51}, 637--657.
+
+\bibitem{fauzan}
+A. Fauzan, \emph{\(\zeta(5)\) is irrational}, preprint, 2026.
+\href{https://doi.org/10.5281/zenodo.22826419}{doi:10.5281/zenodo.22826419}.
+
+\bibitem{giraudin}
+D. Niedbala Giraudin, \emph{A new upper bound for the irrationality
+exponent of \(\zeta(3)\)}, 2026.
+\href{https://arxiv.org/abs/2609.26980}{arXiv:2609.26980}.
+
+\bibitem{hata90}
+M. Hata, \emph{Legendre type polynomials and irrationality measures},
+J. Reine Angew. Math. \textbf{407} (1990), 99--125.
+
+\bibitem{hata00}
+M. Hata, \emph{A new irrationality measure for \(\zeta(3)\)},
+Acta Arith. \textbf{92} (2000), 47--57.
+
+\bibitem{leibtag}
+E. Leibtag, H. Barkan, R. Kalisch, S. Weinbaum, M. Shalyt and
+I. Kaminer, \emph{New Directions in Irrationality}, 2026.
+\href{https://arxiv.org/abs/2610.27799}{arXiv:2610.27799}.
+
+\bibitem{litsey}
+S. Litsey, \emph{An irrationality measure for \(\zeta(5)\)}, 2026.
+\href{https://hexagonmath.org/abs/2611.00841v1}{Hexagon:2611.00841v1}.
+
+\bibitem{prevost}
+M. Pr\'evost, \emph{Remainder Pad\'e approximants for the Hurwitz
+zeta function}, 2017.
+\href{https://arxiv.org/abs/1709.05389}{arXiv:1709.05389}.
+
+\bibitem{raja}
+A. Raja, \emph{Refined cubic Pearson determinants and an improved
+irrationality measure for \(\zeta(3)\): \(\mu(\zeta(3))<4.814\)},
+unpublished manuscript communicated privately to the first author
+on November~30, 2026.
+
+\bibitem{rv}
+G. Rhin and C. Viola, \emph{The group structure for \(\zeta(3)\)},
+Acta Arith. \textbf{97} (2001), 269--293.
+
+\bibitem{romero}
+J. V. Romero, \emph{A new record irrationality measure for
+\(\zeta(3)\): \(\mu(\zeta(3))<5.513747\)}, 2026.
+\href{https://doi.org/10.5281/zenodo.23378129}{doi:10.5281/zenodo.23378129}.
+
+\bibitem{safftotik}
+E. B. Saff and V. Totik, \emph{Logarithmic Potentials with External
+Fields}, Grundlehren Math. Wiss. \textbf{316}, Springer, 1997.
+\end{thebibliography}
+\end{document}

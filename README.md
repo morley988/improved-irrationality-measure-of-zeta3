@@ -1,4 +1,18 @@
-# A new irrationality bound for ζ(3), via Pearson determinants
+# Irrationality measures for ζ(3)
+
+## Four-window Pearson determinants and the irrationality measure of ζ(3)
+
+Morley Davidson and Aravind Raja, December 2026
+
+Theorem 1.1 gives $\mu(\zeta(3)) < 4.612066287644$. The numerical supplement supplies the four-window determinant data, the directed numerical bounds, and an exact rational check of the final inequality.
+
+- [Manuscript (PDF)](davidson-raja/manuscript/davidson_raja_zeta3.pdf) and [LaTeX source](davidson-raja/manuscript/davidson_raja_zeta3.tex)
+- [Numerical supplement and replay instructions](davidson-raja/numerical-supplement/README.md) and [downloadable supplement (ZIP)](davidson-raja/zeta3_numerical_supplement.zip)
+- [arXiv source package with ancillary files](davidson-raja/arxiv/davidson_raja_zeta3_arxiv.zip) and [submission metadata](davidson-raja/arxiv/davidson_raja_zeta3_arxiv_metadata.txt)
+
+From the repository root, run `python3 davidson-raja/numerical-supplement/verify.py` to check the archived numerical outputs and the exact transfer inequality. The manuscript describes the hybrid Lean verification of a slightly weaker bound and the ongoing formalization of Theorem 1.1.
+
+## A new irrationality bound for ζ(3), via Pearson determinants
 
 [![Lean build and hybrid verification](https://github.com/morley988/improved_irrationality_measure_of_zeta3/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/morley988/improved_irrationality_measure_of_zeta3/actions/workflows/verify.yml)
 
@@ -13,14 +27,14 @@ We prove the upper bound
 
 using asymmetric factorial-window determinants, prime-adic divisibility estimates, and spectral estimates for perturbations of the determinant polynomials.
 
-## Manuscript
+### Manuscript
 
 - [`manuscript/zeta3_pearson_manuscript.pdf`](manuscript/zeta3_pearson_manuscript.pdf)
 - [`manuscript/zeta3_pearson_manuscript.tex`](manuscript/zeta3_pearson_manuscript.tex)
 
 The manuscript includes historical context, the mathematical argument, and a discussion of reproducibility and the hybrid Lean formalization.
 
-## Verification and replay
+### Verification and replay
 
 **The full Lean build and hybrid verification passed** in [GitHub Actions run 44662517131](https://github.com/morley988/improved_irrationality_measure_of_zeta3/actions/runs/44662517131), testing commit [`00745a3`](https://github.com/morley988/improved_irrationality_measure_of_zeta3/commit/00745a3c3bbd3a813a0ddda181304ea9cbbdf101) with Lean 4.33.1.
 
